@@ -1,26 +1,22 @@
-## TP8 – Character Manager GUI & MVC
+## TP10 — AppTheme dan Tampilan Character Manager
 
-### 1. Screenshot MainWindow
+### Screenshot Sebelum
 
-Screenshot berikut menunjukkan aplikasi Character Manager yang menampilkan minimal 5 karakter beserta statistik rata-rata level.
+![alt text](image.png)
 
-[![alt text](sesudah.png)]
+### Screenshot Sesudah
 
-### 2. Aliran Data dan Penerapan MVC
+![alt text](image-1.png)
 
-Aliran data dimulai dari Main.java yang membuat objek CharacterManager dan menambahkan data karakter. Selanjutnya, CharacterManager menyimpan dan mengelola seluruh data karakter menggunakan ArrayList. MainWindow menerima objek CharacterManager untuk menampilkan daftar karakter secara dinamis serta statistik rata-rata level pada GUI. Dalam konsep MVC, CharacterManager berperan sebagai Model, MainWindow sebagai View, sedangkan Main.java mengatur proses awal aplikasi dan menghubungkan Model dengan View.
+### Penjelasan AppTheme
 
-### 3. Karakter Baru
+Warna disimpan di dalam class `AppTheme` agar pengaturan tampilan aplikasi lebih terpusat dan mudah dikelola. Dengan cara ini, warna tidak perlu ditulis berulang kali pada setiap komponen di `MainWindow`. Selain itu, class `Character` bertugas menyimpan dan mengelola data karakter, bukan mengatur tampilan visual aplikasi. Pemisahan ini membuat kode lebih rapi, terstruktur, dan mudah dikembangkan.
 
-Berikut adalah karakter baru yang ditambahkan pada TP8:
+### Dua Properti Tambahan
 
-| Nama Karakter | Tipe | Level | Alasan Pemilihan |
-|---|---|---|---|
-| [Karakter baru 1] | [Tipe] | [Level] | [Alasan] |
-| [Karakter baru 2] | [Tipe] | [Level] | [Alasan] |
+1. **Hit Points (HP):** Digunakan untuk menunjukkan jumlah kesehatan setiap karakter sehingga pengguna dapat mengetahui kondisi karakter.
+2. **Attack Power:** Digunakan untuk menunjukkan kekuatan serangan karakter sehingga setiap karakter memiliki informasi kemampuan yang lebih lengkap.
 
-### 4. Link Google Docs – Bagian D
+### Google Docs — Bagian D
 
-Dokumentasi analisis GUI dan MVC dapat dilihat melalui link Google Docs berikut:
-
-https://docs.google.com/document/d/1fkfzwVjK17aURpChZRXZLctBwW-eVeEF3cLVGIiAJfI/edit?usp=sharing
+https://docs.google.com/document/d/15vX5OjsXgsOJJd_dakHPVbyGZffWl3C9t381OXTAyDk/edit?usp=sharing
