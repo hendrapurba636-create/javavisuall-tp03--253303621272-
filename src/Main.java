@@ -1,5 +1,5 @@
 
-import com.unpri.charactermanager.view.MainWindow;
+import view.MainWindow;
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterType;
 import com.unpri.charactermanager.model.CharacterManager;

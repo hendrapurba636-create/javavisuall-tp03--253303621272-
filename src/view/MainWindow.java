@@ -1,5 +1,4 @@
-
-package com.unpri.charactermanager.view;
+package view;
 
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
