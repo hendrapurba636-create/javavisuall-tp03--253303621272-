@@ -13,25 +13,37 @@ public class Character {
 
     private static int totalCharacterCreated = 0;
 
-    // Constructor sederhana
     public Character(String name, CharacterType type) {
         this(name, type, 1, 100, 10);
     }
 
-    // Constructor dengan atribut lengkap
     public Character(String name, CharacterType type,
                      int level, int hitPoints, int attackPower) {
 
-        if (name == null || name.trim().isEmpty()) {
+        if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Nama tidak boleh kosong");
         }
 
-        if (type == null) {
-            throw new IllegalArgumentException("Tipe tidak boleh kosong");
+        if (!name.equals(name.trim())) {
+            throw new IllegalArgumentException(
+                "Nama tidak boleh diawali atau diakhiri spasi"
+            );
         }
 
-        if (level < 1 || hitPoints < 1 || attackPower < 0) {
+        if (type == null) {
+            throw new IllegalArgumentException("Role wajib dipilih");
+        }
+
+        if (level < 1 || level > 99) {
+            throw new IllegalArgumentException("Level harus 1-99");
+        }
+
+        if (hitPoints < 1 || attackPower < 0) {
             throw new IllegalArgumentException("Nilai karakter tidak valid");
+        }
+
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException("MAGE maksimal level 60");
         }
 
         this.id = ++totalCharacterCreated;
@@ -43,7 +55,6 @@ public class Character {
         this.mana = 0;
     }
 
-    // Constructor dengan level
     public Character(String name, CharacterType type, int level) {
         this(name, type, level, 100, 10);
     }
@@ -123,11 +134,9 @@ public class Character {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-
         if (!(obj instanceof Character)) return false;
 
         Character other = (Character) obj;
-
         return name.equalsIgnoreCase(other.name);
     }
 

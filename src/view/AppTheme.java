@@ -15,6 +15,8 @@ public class AppTheme {
     public static final Color BG_CARD = new Color(45, 45, 70);
     public static final Color TEXT_WHITE = Color.WHITE;
     public static final Color GOLD = new Color(255, 215, 0);
+    public static final Color ERROR = Color.decode("#ff7675");
+    public static final Color SUCCESS = Color.decode("#55efc4");
 
     // FONT
     public static final Font TITLE_FONT =

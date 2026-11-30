@@ -8,7 +8,7 @@ public class CharacterManager {
     private final ArrayList<Character> characters = new ArrayList<>();
 
     public boolean addCharacter(Character character) {
-        if (character == null || characters.contains(character)) {
+        if (character == null || isNameTaken(character.getName())) {
             return false;
         }
 
@@ -73,5 +73,19 @@ public class CharacterManager {
         }
 
         return result;
+    }
+
+    public boolean isNameTaken(String name) {
+        if (name == null) {
+            return false;
+        }
+
+        for (Character character : characters) {
+            if (character.getName().equalsIgnoreCase(name.trim())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
