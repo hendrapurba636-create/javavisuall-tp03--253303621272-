@@ -1,93 +1,96 @@
+# CHARACTER MANAGER
+## TP5 – Character Manager Sprint #2
 
-# Character Manager - Java Visual
-
-Aplikasi Character Manager dibuat menggunakan Java Swing untuk mengelola data karakter berdasarkan nama, role, dan level.
-
-## Informasi Tugas
-
-- Mata Kuliah: Java Visual
-- Program Studi: Sistem Informasi
-- Universitas: Universitas Prima Indonesia
-- Mahasiswa: Hendra Lampita Purba
-- NIM: 253303621272
+**Mata Kuliah:** Java Visual (SIH-6406)  
+**Dosen Pengampu:** Dr. Evta Indra  
+**Universitas:** Universitas Prima Indonesia (UNPRI)
 
 ---
 
-# TP14 — Input & Validation (Sprint #6)
+## 1. Deskripsi Project
 
-## A. Implementasi Validasi Input
+Character Manager merupakan aplikasi berbasis Java yang digunakan untuk mengelola data karakter. Pada TP5 ini, project dikembangkan dengan menambahkan pengelolaan karakter, pencarian, penghapusan, validasi nama duplikat, serta fitur analitik.
 
-Pada TP14, aplikasi Character Manager dikembangkan dengan menambahkan form input karakter dan validasi pada bagian View serta Model.
+Tugas ini juga menerapkan konsep Object-Oriented Programming (OOP), khususnya Encapsulation, Reference, Static, dan Object Equality.
 
-Komponen input yang digunakan:
+## 2. Implementasi Bagian A – Core
 
-- `JTextField` untuk memasukkan nama karakter.
-- `JComboBox` untuk memilih role karakter.
-- `JSpinner` untuk memasukkan level karakter dengan rentang 1–99.
+Fitur yang telah diterapkan:
 
-Validasi yang diterapkan:
+1. `equals()` membandingkan nama karakter tanpa membedakan huruf besar dan kecil.
+2. `addCharacter()` menambahkan karakter baru.
+3. `findByName()` mencari karakter berdasarkan nama.
+4. `removeCharacter()` menghapus karakter berdasarkan nama.
+5. `getTotalCharacters()` menghitung jumlah karakter.
+6. `getAllCharacters()` mengembalikan salinan daftar karakter menggunakan defensive copy.
+7. Penambahan nama karakter duplikat ditolak.
 
-- Nama tidak boleh kosong.
-- Nama harus terdiri dari 3–20 karakter.
-- Nama hanya boleh berisi huruf dan spasi.
-- Nama tidak boleh menggunakan spasi ganda.
-- Nama tidak boleh sama dengan karakter yang sudah terdaftar.
-- Nama pada Model tidak boleh diawali atau diakhiri spasi.
-- Level harus berada pada rentang 1–99.
-- MAGE memiliki batas maksimal level 60.
+## 3. Implementasi Bagian B – Mini-Challenge
 
-## B. Screenshot Pengujian
+Dua method tambahan yang diimplementasikan:
 
-### 1. Error Nama Kosong
+- `getAverageLevel()`: Menghitung rata-rata level seluruh karakter. Jika daftar kosong, method mengembalikan nilai 0.
+- `findByType(CharacterType type)`: Mengembalikan daftar karakter berdasarkan jenis atau role yang dipilih.
 
-Pengujian dilakukan dengan membiarkan kolom nama kosong, kemudian menekan tombol Tambah Karakter.
+Kedua method telah diuji melalui `Main.java`.
 
-![alt text](namawajibdiisi.png)
+## 4. Implementasi Bagian C – Fitur Analitik
 
-### 2. Error Nama Duplikat
+### countByType(CharacterType type)
 
-Pengujian dilakukan dengan memasukkan nama Arjuna yang sudah terdaftar.
+Fitur ini digunakan untuk menghitung jumlah karakter berdasarkan jenis karakter, seperti WARRIOR, MAGE, ARCHER, dan HEALER.
 
-![alt text](namasudahdigunakan.png)
+**Alasan pembuatan fitur:**
 
-### 3. Berhasil Menambahkan Karakter
+Fitur ini memudahkan pengguna mengetahui jumlah karakter pada setiap role tanpa harus menghitungnya secara manual.
 
-Pengujian dilakukan dengan menambahkan karakter Gatotkaca dengan role WARRIOR dan level 10.
+**Penerapan Encapsulation:**
 
-![alt text](karakterberhasilditambahkan.png)
+Method `countByType()` hanya mengembalikan nilai integer berupa jumlah karakter. Dengan demikian, ArrayList asli tetap terlindungi dan tidak dapat diakses langsung dari luar CharacterManager.
 
-## C. Tabel Pengujian
+**Javadoc:**
 
-| No. | Input Pengujian | Hasil yang Diharapkan | Hasil Aktual | Lapisan Pemeriksaan |
-|---|---|---|---|---|
-| 1 | Nama kosong | Nama wajib diisi | Muncul pesan "Nama wajib diisi" | View |
-| 2 | Nama Arjuna | Nama sudah digunakan | Muncul pesan "Nama sudah digunakan" | View |
-| 3 | Gatotkaca, WARRIOR, level 10 | Karakter berhasil ditambahkan | Berhasil ditambahkan dan kartu Gatotkaca muncul | View dan Model |
-| 4 | Nama Ab | Nama harus 3–20 karakter | Muncul pesan "Nama harus 3–20 karakter" | View |
-| 5 | Nama Arjuna123 | Nama hanya boleh huruf dan spasi | Muncul pesan "Nama hanya boleh huruf dan spasi" | View |
-| 6 | Nama dengan spasi ganda | Nama tidak boleh menggunakan spasi ganda | Muncul pesan "Nama tidak boleh menggunakan spasi ganda" | View |
-| 7 | MAGE level 61 | MAGE maksimal level 60 | Muncul pesan "MAGE maksimal level 60" dan karakter tidak ditambahkan | Model |
-| 8 | Nama dengan spasi di awal atau akhir melalui Model | Nama tidak boleh diawali atau diakhiri spasi | Muncul pesan "Nama tidak boleh diawali atau diakhiri spasi" | Model |
+Method ini dilengkapi dokumentasi Javadoc yang menjelaskan parameter dan nilai yang dikembalikan.
 
-**Catatan Pengujian:**
+## 5. Pengujian Program
 
-Pengujian dilakukan untuk memastikan validasi pada View dan Model berjalan sesuai aturan. Jika hasil aktual berbeda dari hasil yang diharapkan, dilakukan pemeriksaan dan perbaikan pada bagian kode yang menyebabkan kesalahan.
+Pengujian dilakukan melalui `Main.java`, meliputi:
 
-## D. Kompromi Sementara
+1. Penambahan karakter.
+2. Penolakan nama duplikat.
+3. Pencarian karakter.
+4. Perhitungan rata-rata level.
+5. Pencarian berdasarkan tipe.
+6. Penghitungan karakter berdasarkan tipe.
+7. Pengujian defensive copy.
+8. Pengujian equals().
+9. Pengujian reference.
+10. Pengujian static.
+11. Penghapusan karakter.
+12. Pengujian rata-rata pada daftar kosong.
 
-Pada Sprint #6, penggunaan ActionListener masih dibuat secara minimal langsung pada tombol untuk menjalankan proses penambahan karakter. Selain itu, View masih memanggil `manager.addCharacter()` secara langsung sehingga tanggung jawab tampilan dan pengelolaan data belum sepenuhnya terpisah. Cara ini digunakan sementara agar fitur input dapat berjalan dengan baik. Pada Pertemuan 9, struktur program diharapkan dapat diperbaiki dengan pemisahan tanggung jawab yang lebih teratur.
+## 6. Screenshot Hasil Pengujian
 
-## E. Google Docs — Analisis Input & Validasi
+Screenshot hasil pengujian program TP5:
 
-Dokumen analisis Bagian D:
+![Output Pengujian TP5](TP5.png)
 
-https://docs.google.com/document/d/1XzFCSnXh8UJtHGZG3D5dBLEbZz4IVT1Ps1wQDpZ491I/edit?usp=sharing
+## 7. Analisis Reference dan Rancangan
+
+Dokumen analisis Bagian D dibuat menggunakan Google Docs dengan pembahasan lima pertanyaan sesuai instruksi tugas TP5.
+
+**Link Google Docs:**
+
+[ https://docs.google.com/document/d/1S60qNP8OS_x9-JDbXr7FKg7BFrEI1UnHa7W4CokkDWQ/edit?usp=sharing]
+
+## 8. Kesimpulan
+
+Melalui TP5 Character Manager Sprint #2, saya mempelajari penerapan pengelolaan objek menggunakan Java, penggunaan reference, perbedaan `equals()` dan operator `==`, penggunaan static, serta pentingnya encapsulation.
+
+Saya juga memahami bahwa defensive copy diperlukan untuk melindungi data internal agar tidak dapat diubah secara langsung dari luar class.
 
 ---
 
-## Teknologi yang Digunakan
-
-- Java
-- Java Swing
-- Visual Studio Code
-- Git dan GitHub
+**Character Manager Sprint #2**  
+Java Visual (SIH-6406)  
+Universitas Prima Indonesia (UNPRI)

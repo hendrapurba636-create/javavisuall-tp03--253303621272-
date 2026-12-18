@@ -22,7 +22,7 @@ public class CharacterManager {
         }
 
         for (Character character : characters) {
-            if (character.getName().equalsIgnoreCase(name)) {
+            if (character.getName().equalsIgnoreCase(name.trim())) {
                 return character;
             }
         }
@@ -66,6 +66,10 @@ public class CharacterManager {
     public ArrayList<Character> findByType(CharacterType type) {
         ArrayList<Character> result = new ArrayList<>();
 
+        if (type == null) {
+            return result;
+        }
+
         for (Character character : characters) {
             if (character.getType() == type) {
                 result.add(character);
@@ -87,5 +91,27 @@ public class CharacterManager {
         }
 
         return false;
+    }
+
+    /**
+     * Menghitung jumlah karakter berdasarkan jenis karakter.
+     *
+     * @param type jenis karakter yang ingin dihitung
+     * @return jumlah karakter dengan jenis tersebut
+     */
+    public int countByType(CharacterType type) {
+        if (type == null) {
+            return 0;
+        }
+
+        int count = 0;
+
+        for (Character character : characters) {
+            if (character.getType() == type) {
+                count++;
+            }
+        }
+
+        return count;
     }
 }

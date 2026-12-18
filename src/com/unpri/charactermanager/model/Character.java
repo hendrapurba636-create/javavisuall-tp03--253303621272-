@@ -25,9 +25,7 @@ public class Character {
         }
 
         if (!name.equals(name.trim())) {
-            throw new IllegalArgumentException(
-                "Nama tidak boleh diawali atau diakhiri spasi"
-            );
+            throw new IllegalArgumentException("Nama tidak boleh diawali atau diakhiri spasi");
         }
 
         if (type == null) {
@@ -68,6 +66,9 @@ public class Character {
     }
 
     public void setName(String name) {
+        if (name == null || name.isBlank() || !name.equals(name.trim())) {
+            throw new IllegalArgumentException("Nama tidak valid");
+        }
         this.name = name;
     }
 
@@ -76,6 +77,9 @@ public class Character {
     }
 
     public void setType(CharacterType type) {
+        if (type == null) {
+            throw new IllegalArgumentException("Role tidak boleh kosong");
+        }
         this.type = type;
     }
 
@@ -84,6 +88,9 @@ public class Character {
     }
 
     public void setLevel(int level) {
+        if (level < 1 || level > 99) {
+            throw new IllegalArgumentException("Level harus 1-99");
+        }
         this.level = level;
     }
 
@@ -92,6 +99,9 @@ public class Character {
     }
 
     public void setHitPoints(int hitPoints) {
+        if (hitPoints < 1) {
+            throw new IllegalArgumentException("Hit Points harus minimal 1");
+        }
         this.hitPoints = hitPoints;
     }
 
@@ -104,10 +114,13 @@ public class Character {
     }
 
     public void setAttack(int attackPower) {
-        this.attackPower = attackPower;
+        setAttackPower(attackPower);
     }
 
     public void setAttackPower(int attackPower) {
+        if (attackPower < 0) {
+            throw new IllegalArgumentException("Attack Power tidak valid");
+        }
         this.attackPower = attackPower;
     }
 
@@ -116,6 +129,9 @@ public class Character {
     }
 
     public void setMana(int mana) {
+        if (mana < 0) {
+            throw new IllegalArgumentException("Mana tidak valid");
+        }
         this.mana = mana;
     }
 
@@ -124,7 +140,9 @@ public class Character {
     }
 
     public void levelUp() {
-        level++;
+        if (level < 99) {
+            level++;
+        }
     }
 
     public static int getTotalCharacterCreated() {
@@ -142,7 +160,7 @@ public class Character {
 
     @Override
     public int hashCode() {
-        return name.toLowerCase().hashCode();
+        return name.toLowerCase(java.util.Locale.ROOT).hashCode();
     }
 
     @Override
