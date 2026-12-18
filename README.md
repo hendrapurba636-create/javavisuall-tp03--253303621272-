@@ -1,93 +1,68 @@
+## TP5 - Character Manager Sprint #2
 
-# Character Manager - Java Visual
+**Mata kuliah:** Java Visual (SIH-6406) | **Dosen:** Dr. Evta Indra
+**Tema:** CharacterManager, Analytics & Object Reference
 
-Aplikasi Character Manager dibuat menggunakan Java Swing untuk mengelola data karakter berdasarkan nama, role, dan level.
+### Fitur baru
 
-## Informasi Tugas
+| Bagian | Fitur | Keterangan |
+|---|---|---|
+| A | `Character.equals()` / `hashCode()` | Membandingkan berdasarkan **nama** (tidak peka huruf besar/kecil) |
+| A | `addCharacter()` | Menolak `null` dan nama duplikat, mengembalikan `boolean` |
+| A | `findByName()`, `removeCharacter()`, `getTotalCharacters()` | Operasi CRUD dasar |
+| A | `getAllCharacters()` | Mengembalikan **salinan** list (defensive copy) |
+| B | `getAverageLevel()` | Rata-rata level, mengembalikan `0` jika list kosong |
+| B | `findByType(CharacterType)` | Mengembalikan `ArrayList` karakter dengan tipe tersebut |
+| C | `renameCharacter(old, new)` | Mengganti nama dengan validasi bentrok nama |
 
-- Mata Kuliah: Java Visual
-- Program Studi: Sistem Informasi
-- Universitas: Universitas Prima Indonesia
-- Mahasiswa: Hendra Lampita Purba
-- NIM: 253303621272
+### Struktur project
 
----
+```
+CharacterManager/
+├── src/
+│   ├── Main.java
+│   └── com/unpri/charactermanager/model/
+│       ├── Character.java
+│       ├── CharacterManager.java
+│       └── CharacterType.java
+└── screenshot/output_tp5.png
+```
 
-# TP14 — Input & Validation (Sprint #6)
+### Cara menjalankan
 
-## A. Implementasi Validasi Input
+Jalankan `src/Main.java` dari VS Code (Run Java), atau lewat terminal:
 
-Pada TP14, aplikasi Character Manager dikembangkan dengan menambahkan form input karakter dan validasi pada bagian View serta Model.
+```
+javac -d bin src/com/unpri/charactermanager/model/*.java src/Main.java
+java -cp bin Main
+```
 
-Komponen input yang digunakan:
+### Screenshot output (CRUD + eksperimen reference)
 
-- `JTextField` untuk memasukkan nama karakter.
-- `JComboBox` untuk memilih role karakter.
-- `JSpinner` untuk memasukkan level karakter dengan rentang 1–99.
+![alt text](screenshot/updatetp5.png)
 
-Validasi yang diterapkan:
+Ringkasan output yang membuktikan fitur:
 
-- Nama tidak boleh kosong.
-- Nama harus terdiri dari 3–20 karakter.
-- Nama hanya boleh berisi huruf dan spasi.
-- Nama tidak boleh menggunakan spasi ganda.
-- Nama tidak boleh sama dengan karakter yang sudah terdaftar.
-- Nama pada Model tidak boleh diawali atau diakhiri spasi.
-- Level harus berada pada rentang 1–99.
-- MAGE memiliki batas maksimal level 60.
+- **Duplikat ditolak:** `Tambah Arthur lagi (duplikat), hasil: false -> DITOLAK`
+- **Defensive copy terbukti:** salinan di-`clear()` menjadi 0, sedangkan manager tetap berisi 2 karakter
+- **Eksperimen reference:** `a.getLevel() = 8` dan `a == b = true`; setelah `new Character(a)`, mengubah `c` tidak memengaruhi `a`
+- **Edge case list kosong:** `getAverageLevel()` mengembalikan `0.0` tanpa error
+- **Counter static:** `Total Character dibuat (static) : 7`
 
-## B. Screenshot Pengujian
+### Penjelasan fitur Bagian C: `renameCharacter(oldName, newName)`
 
-### 1. Error Nama Kosong
+Method ini mengganti nama karakter dengan tiga validasi:
 
-Pengujian dilakukan dengan membiarkan kolom nama kosong, kemudian menekan tombol Tambah Karakter.
+1. Nama baru tidak boleh `null` atau kosong.
+2. Karakter dengan nama lama harus ada.
+3. Nama baru tidak boleh dipakai karakter lain (cek bentrok).
 
-![alt text](namawajibdiisi.png)
+**Rasional:** aturan "nama harus unik" sudah dijaga saat `addCharacter()`, tetapi aturan itu bisa bocor kalau nama boleh diubah tanpa pemeriksaan. `renameCharacter()` menutup celah itu sehingga data tetap konsisten setelah diubah.
 
-### 2. Error Nama Duplikat
+**Encapsulation terjaga:** `ArrayList` tetap `private` di dalam `CharacterManager`. Pemanggil hanya mengirim dua `String` dan menerima `boolean`, tanpa pernah memegang reference ke list aslinya. Pencarian target dilakukan di dalam class, bukan oleh pemanggil.
 
-Pengujian dilakukan dengan memasukkan nama Arjuna yang sudah terdaftar.
+**Javadoc** tersedia di atas method (parameter dan nilai kembalian dijelaskan).
 
-![alt text](namasudahdigunakan.png)
+### Analisis Bagian D (Google Docs)
 
-### 3. Berhasil Menambahkan Karakter
-
-Pengujian dilakukan dengan menambahkan karakter Gatotkaca dengan role WARRIOR dan level 10.
-
-![alt text](karakterberhasilditambahkan.png)
-
-## C. Tabel Pengujian
-
-| No. | Input Pengujian | Hasil yang Diharapkan | Hasil Aktual | Lapisan Pemeriksaan |
-|---|---|---|---|---|
-| 1 | Nama kosong | Nama wajib diisi | Muncul pesan "Nama wajib diisi" | View |
-| 2 | Nama Arjuna | Nama sudah digunakan | Muncul pesan "Nama sudah digunakan" | View |
-| 3 | Gatotkaca, WARRIOR, level 10 | Karakter berhasil ditambahkan | Berhasil ditambahkan dan kartu Gatotkaca muncul | View dan Model |
-| 4 | Nama Ab | Nama harus 3–20 karakter | Muncul pesan "Nama harus 3–20 karakter" | View |
-| 5 | Nama Arjuna123 | Nama hanya boleh huruf dan spasi | Muncul pesan "Nama hanya boleh huruf dan spasi" | View |
-| 6 | Nama dengan spasi ganda | Nama tidak boleh menggunakan spasi ganda | Muncul pesan "Nama tidak boleh menggunakan spasi ganda" | View |
-| 7 | MAGE level 61 | MAGE maksimal level 60 | Muncul pesan "MAGE maksimal level 60" dan karakter tidak ditambahkan | Model |
-| 8 | Nama dengan spasi di awal atau akhir melalui Model | Nama tidak boleh diawali atau diakhiri spasi | Muncul pesan "Nama tidak boleh diawali atau diakhiri spasi" | Model |
-
-**Catatan Pengujian:**
-
-Pengujian dilakukan untuk memastikan validasi pada View dan Model berjalan sesuai aturan. Jika hasil aktual berbeda dari hasil yang diharapkan, dilakukan pemeriksaan dan perbaikan pada bagian kode yang menyebabkan kesalahan.
-
-## D. Kompromi Sementara
-
-Pada Sprint #6, penggunaan ActionListener masih dibuat secara minimal langsung pada tombol untuk menjalankan proses penambahan karakter. Selain itu, View masih memanggil `manager.addCharacter()` secara langsung sehingga tanggung jawab tampilan dan pengelolaan data belum sepenuhnya terpisah. Cara ini digunakan sementara agar fitur input dapat berjalan dengan baik. Pada Pertemuan 9, struktur program diharapkan dapat diperbaiki dengan pemisahan tanggung jawab yang lebih teratur.
-
-## E. Google Docs — Analisis Input & Validasi
-
-Dokumen analisis Bagian D:
-
-https://docs.google.com/document/d/1XzFCSnXh8UJtHGZG3D5dBLEbZz4IVT1Ps1wQDpZ491I/edit?usp=sharing
-
----
-
-## Teknologi yang Digunakan
-
-- Java
-- Java Swing
-- Visual Studio Code
-- Git dan GitHub
+Link: <https://docs.google.com/document/d/1S60qNP8OS_x9-JDbXr7FKg7BFrEI1UnHa7W4CokkDWQ/edit?usp=sharing>

@@ -1,4 +1,3 @@
-
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
@@ -7,85 +6,86 @@ public class CharacterManager {
 
     private final ArrayList<Character> characters = new ArrayList<>();
 
-    public boolean addCharacter(Character character) {
-        if (character == null || isNameTaken(character.getName())) {
+    
+    public boolean addCharacter(Character c) {
+        if (c == null || characters.contains(c)) {
             return false;
         }
-
-        characters.add(character);
+        characters.add(c);
         return true;
     }
 
+    
     public Character findByName(String name) {
-        if (name == null) {
-            return null;
-        }
-
-        for (Character character : characters) {
-            if (character.getName().equalsIgnoreCase(name)) {
-                return character;
+        for (Character c : characters) {
+            if (c.getName().equalsIgnoreCase(name)) {
+                return c;
             }
         }
-
         return null;
     }
 
+    
     public boolean removeCharacter(String name) {
-        Character character = findByName(name);
-
-        if (character == null) {
-            return false;
-        }
-
-        characters.remove(character);
-        return true;
+        Character found = findByName(name);
+        return found != null && characters.remove(found);
     }
 
     public int getTotalCharacters() {
         return characters.size();
     }
 
+    
     public ArrayList<Character> getAllCharacters() {
         return new ArrayList<>(characters);
     }
 
+    
     public double getAverageLevel() {
         if (characters.isEmpty()) {
             return 0;
         }
-
-        int total = 0;
-
-        for (Character character : characters) {
-            total += character.getLevel();
+        int sum = 0;
+        for (Character c : characters) {
+            sum += c.getLevel();
         }
-
-        return (double) total / characters.size();
+        return (double) sum / characters.size();
     }
 
+    
     public ArrayList<Character> findByType(CharacterType type) {
         ArrayList<Character> result = new ArrayList<>();
-
-        for (Character character : characters) {
-            if (character.getType() == type) {
-                result.add(character);
+        for (Character c : characters) {
+            if (c.getType() == type) {
+                result.add(c);
             }
         }
-
         return result;
     }
 
-    public boolean isNameTaken(String name) {
-        if (name == null) {
+ 
+
+    /**
+     * Mengganti nama karakter dengan validasi bentrok nama.
+     *
+     * @param oldName 
+     * @param newName 
+     * @return 
+     *         
+     */
+    public boolean renameCharacter(String oldName, String newName) {
+        if (newName == null || newName.trim().isEmpty()) {
             return false;
         }
-
-        for (Character character : characters) {
-            if (character.getName().equalsIgnoreCase(name.trim())) {
-                return true;
-            }
+        Character target = findByName(oldName);
+        if (target == null) {
+            return false;
         }
-
-        return false;
+        Character existing = findByName(newName);
+        if (existing != null && existing != target) {
+            return false; // bentrok dengan karakter lain
+        }
+        target.setName(newName.trim());
+        return true;
     }
 }
